@@ -218,7 +218,7 @@ body{
   100%{opacity:0}
 }
 
-/* MENU - BOTÃO À DIREITA */
+/* MENU PRINCIPAL */
 .menu{
   position:absolute;
   inset:0;
@@ -236,9 +236,15 @@ body{
   to{opacity:1;visibility:visible}
 }
 
+.menu-buttons{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:22px;
+}
+
 .settings-button{
-  position:relative;
-  padding:18px 10px;
+  padding:12px 5px;
   color:white;
   background:transparent;
   border:none;
@@ -258,7 +264,45 @@ body{
   text-shadow:0 0 18px red;
 }
 
-/* PAINEL DE CONFIGURAÇÕES */
+/* SELEÇÃO DE MODO */
+.mode-screen{
+  position:fixed;
+  inset:0;
+  z-index:8;
+  display:none;
+  align-items:center;
+  justify-content:flex-end;
+  padding-right:35px;
+  background:rgba(0,0,0,.25);
+}
+
+.mode-buttons{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:25px;
+}
+
+.mode-button{
+  color:white;
+  background:transparent;
+  border:none;
+  outline:none;
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:5px;
+  padding:12px 5px;
+  cursor:pointer;
+  transition:.3s;
+  text-shadow:0 0 10px rgba(255,0,25,.5);
+}
+
+.mode-button:hover{
+  color:#ff0018;
+  transform:scale(1.08);
+}
+
+/* CONFIGURAÇÕES */
 .settings{
   position:fixed;
   inset:0;
@@ -342,12 +386,12 @@ body{
   .present{letter-spacing:6px}
   .game-title .small{letter-spacing:6px}
   .game-title .main{font-size:clamp(30px,9vw,52px)}
-  .menu{padding-right:15px}
+  .menu,.mode-screen{padding-right:15px}
   .settings-button{
     font-size:13px;
-    padding:16px 8px;
     letter-spacing:3px;
   }
+  .mode-button{font-size:15px}
 }
 </style>
 </head>
@@ -355,6 +399,7 @@ body{
 <body>
 
 <div class="scene">
+
   <div class="beacon b1"></div>
   <div class="beacon b2"></div>
   <div class="beacon b3"></div>
@@ -372,6 +417,7 @@ body{
   <div class="vignette"></div>
 
   <div class="intro">
+
     <div class="text studio">
       <div class="studio-name">AB <span>GAMES</span></div>
       <div class="present">APRESENTA</div>
@@ -379,45 +425,107 @@ body{
 
     <div class="text game-title">
       <span class="small">UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</span>
+
       <span class="main">
         O ÚLTIMO
         <span>SOBREVIVENTE</span>
       </span>
+
       <div class="line"></div>
+    </div>
+
+  </div>
+
+  <!-- MENU PRINCIPAL -->
+  <div class="menu" id="mainMenu">
+
+    <div class="menu-buttons">
+
+      <button class="settings-button" onclick="openModes()">
+        ▶ JOGAR
+      </button>
+
+      <button class="settings-button" onclick="openSettings()">
+        ⚙ CONFIGURAÇÕES
+      </button>
+
     </div>
   </div>
 
-  <div class="menu">
-    <button class="settings-button" onclick="openSettings()">
-      ⚙ &nbsp; CONFIGURAÇÕES
-    </button>
+  <!-- SELEÇÃO DE MODO -->
+  <div class="mode-screen" id="modeScreen">
+
+    <div class="mode-buttons">
+
+      <button class="mode-button" onclick="selectMode('OFFLINE')">
+        OFFLINE
+      </button>
+
+      <button class="mode-button" onclick="selectMode('ONLINE')">
+        ONLINE
+      </button>
+
+      <button class="mode-button" onclick="closeModes()">
+        VOLTAR
+      </button>
+
+    </div>
+
   </div>
+
 </div>
 
+<!-- PAINEL DE CONFIGURAÇÕES -->
 <section class="settings" id="settings">
+
   <div class="panel">
+
     <h2>CONFIGURA<span>ÇÕES</span></h2>
+
     <p>Personalize sua experiência.</p>
 
     <div class="option">
-      <label>VOLUME <span class="value" id="volumeValue">70%</span></label>
-      <input type="range" min="0" max="100" value="70"
-        oninput="volumeValue.textContent=this.value+'%'">
+      <label>
+        VOLUME
+        <span class="value" id="volumeValue">70%</span>
+      </label>
+
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="70"
+        oninput="volumeValue.textContent=this.value+'%'"
+      >
     </div>
 
     <div class="option">
+
       <label>QUALIDADE GRÁFICA</label>
+
       <select>
         <option>BAIXA</option>
         <option selected>MÉDIA</option>
         <option>ALTA</option>
       </select>
+
     </div>
 
     <div class="option">
-      <label>SENSIBILIDADE <span class="value" id="sensitivityValue">50%</span></label>
-      <input type="range" min="1" max="100" value="50"
-        oninput="sensitivityValue.textContent=this.value+'%'">
+
+      <label>
+        SENSIBILIDADE
+        <span class="value" id="sensitivityValue">50%</span>
+      </label>
+
+      <input
+        type="range"
+        min="1"
+        max="100"
+        value="50"
+        oninput="sensitivityValue.textContent=this.value+'%'"
+      >
+
     </div>
 
     <button class="action" onclick="toggleFullscreen()">
@@ -427,11 +535,15 @@ body{
     <button class="action back" onclick="closeSettings()">
       VOLTAR
     </button>
+
   </div>
+
 </section>
 
 <script>
 const settings = document.getElementById("settings");
+const modeScreen = document.getElementById("modeScreen");
+const mainMenu = document.getElementById("mainMenu");
 
 function openSettings(){
   settings.style.display="flex";
@@ -441,14 +553,38 @@ function closeSettings(){
   settings.style.display="none";
 }
 
+function openModes(){
+  mainMenu.style.display="none";
+  modeScreen.style.display="flex";
+}
+
+function closeModes(){
+  modeScreen.style.display="none";
+  mainMenu.style.display="flex";
+}
+
+function selectMode(mode){
+
+  if(mode==="OFFLINE"){
+    alert("MODO OFFLINE — CAMPANHA EM DESENVOLVIMENTO");
+  }
+
+  if(mode==="ONLINE"){
+    alert("MODO ONLINE — MULTIPLAYER EM DESENVOLVIMENTO");
+  }
+
+}
+
 function toggleFullscreen(){
+
   if(!document.fullscreenElement){
     document.documentElement.requestFullscreen?.();
   }else{
     document.exitFullscreen?.();
   }
+
 }
 </script>
 
 </body>
-    </html>
+</html>
