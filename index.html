@@ -425,12 +425,10 @@ body{
 
     <div class="text game-title">
       <span class="small">UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</span>
-
       <span class="main">
         O ÚLTIMO
         <span>SOBREVIVENTE</span>
       </span>
-
       <div class="line"></div>
     </div>
 
@@ -438,7 +436,6 @@ body{
 
   <!-- MENU PRINCIPAL -->
   <div class="menu" id="mainMenu">
-
     <div class="menu-buttons">
 
       <button class="settings-button" onclick="openModes()">
@@ -454,7 +451,6 @@ body{
 
   <!-- SELEÇÃO DE MODO -->
   <div class="mode-screen" id="modeScreen">
-
     <div class="mode-buttons">
 
       <button class="mode-button" onclick="selectMode('OFFLINE')">
@@ -470,18 +466,16 @@ body{
       </button>
 
     </div>
-
   </div>
 
 </div>
 
-<!-- PAINEL DE CONFIGURAÇÕES -->
+<!-- CONFIGURAÇÕES -->
 <section class="settings" id="settings">
 
   <div class="panel">
 
     <h2>CONFIGURA<span>ÇÕES</span></h2>
-
     <p>Personalize sua experiência.</p>
 
     <div class="option">
@@ -500,7 +494,6 @@ body{
     </div>
 
     <div class="option">
-
       <label>QUALIDADE GRÁFICA</label>
 
       <select>
@@ -508,11 +501,9 @@ body{
         <option selected>MÉDIA</option>
         <option>ALTA</option>
       </select>
-
     </div>
 
     <div class="option">
-
       <label>
         SENSIBILIDADE
         <span class="value" id="sensitivityValue">50%</span>
@@ -525,7 +516,6 @@ body{
         value="50"
         oninput="sensitivityValue.textContent=this.value+'%'"
       >
-
     </div>
 
     <button class="action" onclick="toggleFullscreen()">
@@ -545,24 +535,36 @@ const settings = document.getElementById("settings");
 const modeScreen = document.getElementById("modeScreen");
 const mainMenu = document.getElementById("mainMenu");
 
+/* ABRIR CONFIGURAÇÕES */
 function openSettings(){
   settings.style.display="flex";
 }
 
+/* FECHAR CONFIGURAÇÕES */
 function closeSettings(){
   settings.style.display="none";
 }
 
+/* ABRIR SELEÇÃO DE MODO */
 function openModes(){
   mainMenu.style.display="none";
   modeScreen.style.display="flex";
 }
 
+/* VOLTAR PARA A TELA INICIAL */
 function closeModes(){
+
   modeScreen.style.display="none";
+
   mainMenu.style.display="flex";
+
+  /* REATIVA A VISIBILIDADE DO MENU */
+  mainMenu.style.animation="none";
+  mainMenu.style.opacity="1";
+  mainMenu.style.visibility="visible";
 }
 
+/* SELECIONAR MODO */
 function selectMode(mode){
 
   if(mode==="OFFLINE"){
@@ -575,6 +577,7 @@ function selectMode(mode){
 
 }
 
+/* TELA CHEIA */
 function toggleFullscreen(){
 
   if(!document.fullscreenElement){
