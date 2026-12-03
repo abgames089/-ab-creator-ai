@@ -1,501 +1,458 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050505">
 <title>O ÚLTIMO SOBREVIVENTE | AB GAMES</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  background:#020202;
-  color:white;
-  height:100vh;
-  overflow:hidden;
-  font-family:Arial,sans-serif;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.scene{
-  position:fixed;
-  inset:0;
-  background:#020202;
-  overflow:hidden;
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #030303;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
-/* LUZES VERMELHAS */
-.beacon{
-  position:absolute;
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:#ff0018;
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+
+#intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020202;
+}
+
+.beacon {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ff1010;
   box-shadow:
-    0 0 5px 2px #ff0018,
-    0 0 15px 5px rgba(255,0,20,.8),
-    0 0 35px 10px rgba(255,0,20,.35);
-  animation:beaconBlink 1.3s infinite;
+    0 0 8px #ff0000,
+    0 0 20px #ff0000,
+    0 0 45px #a00000;
+  animation: beaconBlink 1.3s infinite;
 }
 
-.b1{top:16%;left:13%;animation-delay:.1s}
-.b2{top:28%;right:18%;animation-delay:.7s}
-.b3{bottom:22%;left:27%;animation-delay:1.1s}
-.b4{bottom:15%;right:12%;animation-delay:.4s}
-.b5{top:55%;left:53%;animation-delay:.9s}
-.b6{top:12%;right:40%;animation-delay:.2s}
-.b7{bottom:40%;left:8%;animation-delay:1.5s}
+.beacon:nth-child(1) { top: 15%; left: 12%; }
+.beacon:nth-child(2) { top: 30%; right: 15%; animation-delay: .4s; }
+.beacon:nth-child(3) { top: 70%; left: 20%; animation-delay: .8s; }
+.beacon:nth-child(4) { top: 80%; right: 12%; animation-delay: .2s; }
+.beacon:nth-child(5) { top: 45%; left: 50%; animation-delay: .6s; }
+.beacon:nth-child(6) { top: 12%; right: 40%; animation-delay: .9s; }
 
-@keyframes beaconBlink{
-  0%,100%{opacity:.08;transform:scale(.7)}
-  12%{opacity:1;transform:scale(1.25)}
-  20%{opacity:.15}
-  28%{opacity:1;transform:scale(1)}
-  40%{opacity:.05}
+@keyframes beaconBlink {
+  0%, 100% { opacity: .12; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.2); }
 }
 
-.flash{
-  position:absolute;
-  inset:0;
-  background:rgba(255,0,18,.12);
-  opacity:0;
-  animation:flashScreen 4.5s infinite;
-  pointer-events:none;
+.reflection {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, red, transparent);
+  box-shadow: 0 0 20px red;
+  animation: reflectionMove 4s infinite;
 }
 
-@keyframes flashScreen{
-  0%,100%,20%,72%{opacity:0}
-  21%{opacity:.65}
-  23%{opacity:.05}
-  25%{opacity:.4}
-  27%{opacity:0}
-  73%{opacity:.35}
-  75%{opacity:0}
+@keyframes reflectionMove {
+  from { top: 10%; opacity: 0; }
+  50% { opacity: .8; }
+  to { top: 90%; opacity: 0; }
 }
 
-.reflection{
-  position:absolute;
-  width:100%;
-  height:2px;
-  background:linear-gradient(
-    90deg,transparent,
-    rgba(255,0,20,.8),transparent
-  );
-  box-shadow:0 0 15px rgba(255,0,20,.5);
-  opacity:0;
-  animation:reflectionMove 3s infinite;
+.flash {
+  position: absolute;
+  inset: 0;
+  background: red;
+  opacity: 0;
+  pointer-events: none;
+  animation: flashScreen 5s infinite;
 }
 
-.r1{top:25%;animation-delay:.2s}
-.r2{top:65%;animation-delay:1.3s}
-.r3{top:85%;animation-delay:2.1s}
-
-@keyframes reflectionMove{
-  0%,100%{opacity:0;transform:scaleX(.1)}
-  35%{opacity:.8;transform:scaleX(1)}
-  55%{opacity:0;transform:scaleX(.3)}
+@keyframes flashScreen {
+  0%, 90%, 100% { opacity: 0; }
+  92% { opacity: .12; }
+  94% { opacity: 0; }
+  96% { opacity: .08; }
 }
 
-.scan{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:1px;
-  background:rgba(255,0,20,.25);
-  box-shadow:0 0 8px red;
-  animation:scanMove 7s linear infinite;
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(transparent 20%, #000 100%);
+  pointer-events: none;
 }
 
-@keyframes scanMove{
-  from{top:-2px}
-  to{top:100%}
+.intro-text {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  animation: introAppear 3s ease both;
 }
 
-.vignette{
-  position:absolute;
-  inset:0;
-  background:radial-gradient(
-    ellipse,transparent 35%,rgba(0,0,0,.75) 100%
-  );
-  pointer-events:none;
+.intro-text h1 {
+  font-size: clamp(35px, 8vw, 75px);
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px red;
 }
 
-/* ABERTURA */
-.intro{
-  position:absolute;
-  inset:0;
-  z-index:3;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  pointer-events:none;
+.intro-text p {
+  margin-top: 15px;
+  letter-spacing: 8px;
+  color: #aaa;
 }
 
-.text{
-  position:absolute;
-  width:90%;
-  opacity:0;
-  transform:scale(.92);
+@keyframes introAppear {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.studio{
-  animation:studioIntro 7s ease forwards;
+/* MENU */
+
+#mainMenu {
+  background: #030303;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10%;
 }
 
-.studio-name{
-  color:#f5f5f5;
-  font-size:clamp(35px,8vw,75px);
-  font-weight:1000;
-  letter-spacing:12px;
-  text-shadow:0 0 15px rgba(255,0,20,.5);
+.menu-title {
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  font-size: clamp(24px, 5vw, 48px);
+  letter-spacing: 5px;
+  color: #fff;
+  text-shadow: 0 0 18px red;
 }
 
-.studio-name span{color:#df001b}
-
-.present{
-  margin-top:17px;
-  color:#aaa;
-  font-size:clamp(11px,2vw,16px);
-  letter-spacing:10px;
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-end;
+  z-index: 5;
 }
 
-@keyframes studioIntro{
-  0%{opacity:0;transform:scale(1.1);filter:blur(10px)}
-  15%{opacity:1;transform:scale(1);filter:blur(0)}
-  65%{opacity:1}
-  85%{opacity:0;transform:scale(.98);filter:blur(5px)}
-  100%{opacity:0}
+.menu-button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 24px;
+  letter-spacing: 5px;
+  cursor: pointer;
+  transition: .3s;
+  text-shadow: 0 0 10px #ff0000;
 }
 
-.game-title{
-  animation:titleIntro 9s ease forwards;
-  animation-delay:6s;
+.menu-button:hover {
+  color: #ff2222;
+  transform: translateX(-10px);
 }
 
-.game-title .small{
-  display:block;
-  color:#ddd;
-  font-size:clamp(12px,2vw,19px);
-  letter-spacing:12px;
-  margin-bottom:18px;
+/* SELEÇÃO */
+
+#modeScreen {
+  background: #050505;
+  align-items: center;
+  justify-content: center;
 }
 
-.game-title .main{
-  display:block;
-  color:#f5f5f5;
-  font-size:clamp(34px,8vw,82px);
-  line-height:1.05;
-  font-weight:1000;
-  letter-spacing:clamp(2px,1vw,9px);
-  text-shadow:0 0 12px rgba(255,0,0,.35);
+.mode-content {
+  text-align: center;
+  z-index: 5;
 }
 
-.game-title .main span{
-  display:block;
-  color:#d5001c;
+.mode-content h1 {
+  font-size: clamp(28px, 6vw, 55px);
+  letter-spacing: 5px;
+  margin-bottom: 50px;
 }
 
-.game-title .line{
-  width:0;
-  height:2px;
-  background:#d5001c;
-  margin:24px auto 0;
-  box-shadow:0 0 15px red;
-  animation:lineGrow 2s ease 8s forwards;
+.mode-content button {
+  display: block;
+  margin: 25px auto;
+  padding: 15px 30px;
+  width: 230px;
+  background: transparent;
+  color: white;
+  border: 1px solid #8d0000;
+  font-size: 19px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: .3s;
 }
 
-@keyframes lineGrow{
-  to{width:75%}
-}
-
-@keyframes titleIntro{
-  0%{opacity:0;transform:scale(1.2);filter:blur(15px)}
-  18%{opacity:1;transform:scale(1);filter:blur(0)}
-  65%{opacity:1}
-  85%{opacity:0;transform:scale(.97);filter:blur(5px)}
-  100%{opacity:0}
-}
-
-/* MENU PRINCIPAL */
-.menu{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  padding-right:35px;
-  opacity:0;
-  visibility:hidden;
-  animation:menuAppear 2s ease 15s forwards;
-}
-
-@keyframes menuAppear{
-  to{opacity:1;visibility:visible}
-}
-
-.menu-buttons{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:22px;
-}
-
-.settings-button{
-  padding:12px 5px;
-  color:white;
-  background:transparent;
-  border:none;
-  outline:none;
-  box-shadow:none;
-  font-size:15px;
-  font-weight:bold;
-  letter-spacing:4px;
-  cursor:pointer;
-  transition:.3s;
-  text-shadow:0 0 10px rgba(255,0,25,.5);
-}
-
-.settings-button:hover{
-  color:#ff0018;
-  transform:scale(1.05);
-  text-shadow:0 0 18px red;
-}
-
-/* SELEÇÃO DE MODO */
-.mode-screen{
-  position:fixed;
-  inset:0;
-  z-index:8;
-  display:none;
-  align-items:center;
-  justify-content:flex-end;
-  padding-right:35px;
-  background:rgba(0,0,0,.25);
-}
-
-.mode-buttons{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:25px;
-}
-
-.mode-button{
-  color:white;
-  background:transparent;
-  border:none;
-  outline:none;
-  font-size:18px;
-  font-weight:bold;
-  letter-spacing:5px;
-  padding:12px 5px;
-  cursor:pointer;
-  transition:.3s;
-  text-shadow:0 0 10px rgba(255,0,25,.5);
-}
-
-.mode-button:hover{
-  color:#ff0018;
-  transform:scale(1.08);
+.mode-content button:hover {
+  background: #650000;
 }
 
 /* CONFIGURAÇÕES */
-.settings{
-  position:fixed;
-  inset:0;
-  z-index:10;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:rgba(0,0,0,.92);
-  backdrop-filter:blur(7px);
+
+#settingsPanel {
+  background: rgba(0,0,0,.96);
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
 }
 
-.panel{
-  width:min(430px,100%);
-  max-height:90vh;
-  overflow:auto;
-  padding:30px;
-  background:#0b0b0d;
-  border-left:3px solid #d00018;
-  box-shadow:0 0 35px #000;
+.settings-content {
+  width: min(90%, 430px);
+  padding: 30px;
+  border: 1px solid #790000;
+  background: #090909;
 }
 
-.panel h2{
-  font-size:25px;
-  letter-spacing:3px;
-  margin-bottom:8px;
+.settings-content h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 4px;
 }
 
-.panel h2 span{color:#e00020}
-
-.panel p{
-  color:#999;
-  font-size:13px;
-  margin-bottom:25px;
+.setting {
+  margin: 24px 0;
 }
 
-.option{margin:22px 0}
-
-.option label{
-  display:block;
-  color:#ddd;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:12px;
+.setting label {
+  display: block;
+  margin-bottom: 12px;
+  color: #ccc;
 }
 
-.value{float:right;color:#e00020}
-
-.option input[type=range]{
-  width:100%;
-  accent-color:#d00018;
+.setting input,
+.setting select {
+  width: 100%;
 }
 
-.option select{
-  width:100%;
-  padding:12px;
-  color:white;
-  background:#181818;
-  border:1px solid #444;
+.settings-content button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: transparent;
+  color: white;
+  border: 1px solid red;
+  font-size: 17px;
 }
 
-.action{
-  width:100%;
-  padding:13px;
-  margin-top:10px;
-  color:white;
-  background:#a00015;
-  border:1px solid #c00018;
-  font-weight:bold;
-  letter-spacing:2px;
-  cursor:pointer;
+/* CENA DA SOBREVIVENTE */
+
+#survivorScene {
+  background: #050505;
 }
 
-.back{
-  background:transparent;
-  border-color:#555;
+.survivor-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 75%,
+      #292929 0%, #101010 35%, #030303 80%);
 }
 
-@media(max-width:600px){
-  .studio-name{letter-spacing:6px}
-  .present{letter-spacing:6px}
-  .game-title .small{letter-spacing:6px}
-  .game-title .main{font-size:clamp(30px,9vw,52px)}
-  .menu,.mode-screen{padding-right:15px}
-  .settings-button{
-    font-size:13px;
-    letter-spacing:3px;
+.room-light {
+  position: absolute;
+  width: 320px;
+  height: 500px;
+  background: #ff1616;
+  opacity: .10;
+  filter: blur(100px);
+  animation: lightPulse 4s infinite alternate;
+}
+
+.survivor-model {
+  position: relative;
+  z-index: 2;
+  height: 78vh;
+  max-height: 700px;
+  width: min(85vw, 430px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform-style: preserve-3d;
+  animation: characterAppear 2.5s ease-out both,
+             characterIdle 5s ease-in-out 2.5s infinite;
+}
+
+.survivor-model img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter:
+    drop-shadow(0 15px 25px #000)
+    contrast(1.08)
+    saturate(.9);
+}
+
+.survivor-shadow {
+  position: absolute;
+  bottom: 7%;
+  width: 180px;
+  height: 25px;
+  background: #000;
+  border-radius: 50%;
+  filter: blur(15px);
+}
+
+@keyframes characterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotateY(-12deg);
   }
-  .mode-button{font-size:15px}
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateY(0);
+  }
+}
+
+@keyframes characterIdle {
+  0%, 100% { transform: translateY(0) rotateY(-2deg); }
+  50% { transform: translateY(-7px) rotateY(2deg); }
+}
+
+@keyframes lightPulse {
+  from { opacity: .05; }
+  to { opacity: .18; }
+}
+
+.dialogue {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  right: 5%;
+  z-index: 5;
+  padding: 20px;
+  background: rgba(0,0,0,.88);
+  border-left: 3px solid red;
+}
+
+.dialogue p {
+  color: #eee;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.dialogue button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  color: white;
+  background: #600000;
+  border: 1px solid red;
+  cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  .menu-title {
+    top: 18%;
+    font-size: 25px;
+  }
+
+  #mainMenu {
+    padding-right: 8%;
+  }
+
+  .menu-button {
+    font-size: 19px;
+  }
+
+  .survivor-model {
+    height: 67vh;
+    width: 90vw;
+  }
+
+  .dialogue p {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="scene">
+<!-- INTRO -->
 
-  <div class="beacon b1"></div>
-  <div class="beacon b2"></div>
-  <div class="beacon b3"></div>
-  <div class="beacon b4"></div>
-  <div class="beacon b5"></div>
-  <div class="beacon b6"></div>
-  <div class="beacon b7"></div>
-
-  <div class="reflection r1"></div>
-  <div class="reflection r2"></div>
-  <div class="reflection r3"></div>
-
+<section id="intro" class="screen">
+  <div class="beacon"></div>
+  <div class="beacon"></div>
+  <div class="beacon"></div>
+  <div class="beacon"></div>
+  <div class="beacon"></div>
+  <div class="beacon"></div>
+  <div class="reflection"></div>
   <div class="flash"></div>
-  <div class="scan"></div>
   <div class="vignette"></div>
 
-  <div class="intro">
+  <div class="intro-text" id="introText">
+    <h1>AB GAMES</h1>
+    <p>APRESENTA</p>
+  </div>
+</section>
 
-    <div class="text studio">
-      <div class="studio-name">AB <span>GAMES</span></div>
-      <div class="present">APRESENTA</div>
-    </div>
+<!-- MENU PRINCIPAL -->
 
-    <div class="text game-title">
-      <span class="small">UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</span>
-      <span class="main">
-        O ÚLTIMO
-        <span>SOBREVIVENTE</span>
-      </span>
-      <div class="line"></div>
-    </div>
+<section id="mainMenu" class="screen">
+  <h1 class="menu-title">O ÚLTIMO<br>SOBREVIVENTE</h1>
 
+  <div class="menu-buttons">
+    <button class="menu-button" onclick="openModes()">JOGAR</button>
+    <button class="menu-button" onclick="openSettings()">CONFIGURAÇÕES</button>
   </div>
 
-  <!-- MENU PRINCIPAL -->
-  <div class="menu" id="mainMenu">
-    <div class="menu-buttons">
+  <div class="beacon" style="top:20%;left:20%"></div>
+  <div class="beacon" style="top:70%;right:20%"></div>
+  <div class="reflection"></div>
+  <div class="vignette"></div>
+</section>
 
-      <button class="settings-button" onclick="openModes()">
-        ▶ JOGAR
-      </button>
+<!-- MODOS -->
 
-      <button class="settings-button" onclick="openSettings()">
-        ⚙ CONFIGURAÇÕES
-      </button>
-
-    </div>
+<section id="modeScreen" class="screen">
+  <div class="mode-content">
+    <h1>SELECIONE O MODO</h1>
+    <button onclick="startOffline()">OFFLINE</button>
+    <button onclick="startOnline()">ONLINE</button>
+    <button onclick="closeModes()">VOLTAR</button>
   </div>
-
-  <!-- SELEÇÃO DE MODO -->
-  <div class="mode-screen" id="modeScreen">
-    <div class="mode-buttons">
-
-      <button class="mode-button" onclick="selectMode('OFFLINE')">
-        OFFLINE
-      </button>
-
-      <button class="mode-button" onclick="selectMode('ONLINE')">
-        ONLINE
-      </button>
-
-      <button class="mode-button" onclick="closeModes()">
-        VOLTAR
-      </button>
-
-    </div>
-  </div>
-
-</div>
+  <div class="beacon" style="top:15%;left:15%"></div>
+  <div class="beacon" style="bottom:20%;right:15%"></div>
+</section>
 
 <!-- CONFIGURAÇÕES -->
-<section class="settings" id="settings">
 
-  <div class="panel">
+<section id="settingsPanel" class="screen">
+  <div class="settings-content">
+    <h1>CONFIGURAÇÕES</h1>
 
-    <h2>CONFIGURA<span>ÇÕES</span></h2>
-    <p>Personalize sua experiência.</p>
-
-    <div class="option">
-      <label>
-        VOLUME
-        <span class="value" id="volumeValue">70%</span>
-      </label>
-
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value="70"
-        oninput="volumeValue.textContent=this.value+'%'"
-      >
+    <div class="setting">
+      <label>VOLUME</label>
+      <input type="range" min="0" max="100" value="45">
     </div>
 
-    <div class="option">
-      <label>QUALIDADE GRÁFICA</label>
-
+    <div class="setting">
+      <label>QUALIDADE</label>
       <select>
         <option>BAIXA</option>
         <option selected>MÉDIA</option>
@@ -503,91 +460,118 @@ body{
       </select>
     </div>
 
-    <div class="option">
-      <label>
-        SENSIBILIDADE
-        <span class="value" id="sensitivityValue">50%</span>
-      </label>
-
-      <input
-        type="range"
-        min="1"
-        max="100"
-        value="50"
-        oninput="sensitivityValue.textContent=this.value+'%'"
-      >
+    <div class="setting">
+      <label>SENSIBILIDADE</label>
+      <input type="range" min="1" max="10" value="5">
     </div>
 
-    <button class="action" onclick="toggleFullscreen()">
-      TELA CHEIA
-    </button>
+    <button onclick="toggleFullscreen()">TELA CHEIA</button>
+    <button onclick="closeSettings()">VOLTAR</button>
+  </div>
+</section>
 
-    <button class="action back" onclick="closeSettings()">
-      VOLTAR
-    </button>
+<!-- CENA OFFLINE -->
 
+<section id="survivorScene" class="screen">
+  <div class="survivor-stage">
+    <div class="room-light"></div>
+
+    <div class="survivor-model">
+      <img src="sobrevivente.png" alt="Sobrevivente">
+    </div>
+
+    <div class="survivor-shadow"></div>
   </div>
 
+  <div class="dialogue">
+    <p id="dialogueText">
+      Uma mulher está sentada no chão. Ela percebe sua presença e olha lentamente em sua direção.
+    </p>
+    <button onclick="continueSurvivor()">CONTINUAR</button>
+  </div>
 </section>
 
 <script>
-const settings = document.getElementById("settings");
-const modeScreen = document.getElementById("modeScreen");
+const intro = document.getElementById("intro");
+const introText = document.getElementById("introText");
 const mainMenu = document.getElementById("mainMenu");
+const modeScreen = document.getElementById("modeScreen");
+const settingsPanel = document.getElementById("settingsPanel");
+const survivorScene = document.getElementById("survivorScene");
 
-/* ABRIR CONFIGURAÇÕES */
-function openSettings(){
-  settings.style.display="flex";
+function showScreen(screen) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.style.display = "none";
+  });
+
+  screen.style.display = "flex";
 }
 
-/* FECHAR CONFIGURAÇÕES */
-function closeSettings(){
-  settings.style.display="none";
+setTimeout(() => {
+  introText.innerHTML =
+    "<h1>O ÚLTIMO</h1><p>SOBREVIVENTE</p>";
+}, 4500);
+
+setTimeout(() => {
+  showScreen(mainMenu);
+}, 10000);
+
+function openModes() {
+  showScreen(modeScreen);
 }
 
-/* ABRIR SELEÇÃO DE MODO */
-function openModes(){
-  mainMenu.style.display="none";
-  modeScreen.style.display="flex";
+function closeModes() {
+  showScreen(mainMenu);
 }
 
-/* VOLTAR PARA A TELA INICIAL */
-function closeModes(){
-
-  modeScreen.style.display="none";
-
-  mainMenu.style.display="flex";
-
-  /* REATIVA A VISIBILIDADE DO MENU */
-  mainMenu.style.animation="none";
-  mainMenu.style.opacity="1";
-  mainMenu.style.visibility="visible";
+function openSettings() {
+  showScreen(settingsPanel);
 }
 
-/* SELECIONAR MODO */
-function selectMode(mode){
-
-  if(mode==="OFFLINE"){
-    alert("MODO OFFLINE — CAMPANHA EM DESENVOLVIMENTO");
-  }
-
-  if(mode==="ONLINE"){
-    alert("MODO ONLINE — MULTIPLAYER EM DESENVOLVIMENTO");
-  }
-
+function closeSettings() {
+  showScreen(mainMenu);
 }
 
-/* TELA CHEIA */
-function toggleFullscreen(){
+function startOffline() {
+  showScreen(survivorScene);
+  dialogueIndex = 0;
+}
 
-  if(!document.fullscreenElement){
+function startOnline() {
+  alert("MODO ONLINE: EM DESENVOLVIMENTO");
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
     document.documentElement.requestFullscreen?.();
-  }else{
+  } else {
     document.exitFullscreen?.();
   }
+}
 
+let dialogueIndex = 0;
+
+const dialogues = [
+  "A mulher se levanta lentamente. Ela parece estar procurando ajuda.",
+  "SOBREVIVENTE: Você sabe o que aconteceu aqui?",
+  "SOBREVIVENTE: Precisamos encontrar uma saída deste lugar.",
+  "DIA 01 — SUA JORNADA ESTÁ APENAS COMEÇANDO."
+];
+
+function continueSurvivor() {
+  dialogueIndex++;
+
+  const text = document.getElementById("dialogueText");
+
+  if (dialogueIndex < dialogues.length) {
+    text.textContent = dialogues[dialogueIndex];
+  } else {
+    text.textContent =
+      "PRÓXIMA ETAPA — EXPLORAÇÃO E SOBREVIVÊNCIA EM DESENVOLVIMENTO.";
+  }
 }
 </script>
 
 </body>
-</html>
+    </html>
+    
