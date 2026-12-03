@@ -4,321 +4,561 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090610">
-<title>AB CREATOR AI</title>
+<meta name="theme-color" content="#08090b">
+<title>ÚLTIMO SOBREVIVENTE | AB GAMES</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#090610;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{background:#100a1b;border-bottom:1px solid #7136b7;padding:25px 15px;text-align:center}
-.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:#c18aff;text-shadow:0 0 15px #873de7}
-.subtitle{color:#aaa;font-size:11px;margin-top:8px;letter-spacing:3px}
-.container{width:100%;max-width:750px;margin:auto;padding:25px 16px 45px}
-.welcome{margin-bottom:25px}
-.welcome h1{font-size:25px;color:#c18aff;margin-bottom:10px}
-.welcome p{color:#aaa;line-height:1.6;font-size:14px}
-.card{background:#15101f;border:1px solid #43265f;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 0 20px #0005}
-.card h2{color:#c18aff;font-size:19px;margin-bottom:15px}
-label.field-label{display:block;font-size:14px;margin:17px 0 8px}
-input,select,textarea{width:100%;padding:13px;background:#090610;color:white;border:1px solid #583779;border-radius:9px;outline:none;font-size:14px}
-input:focus,select:focus,textarea:focus{border-color:#bd7aff;box-shadow:0 0 8px #8d42d5}
-.upload{display:block;border:2px dashed #9c55e7;padding:30px 15px;text-align:center;border-radius:12px;color:#d8baff;cursor:pointer;background:#100a19}
-.upload:hover{background:#211332}
-.upload .emoji{font-size:38px;display:block;margin-bottom:10px}
-video{width:100%;max-height:400px;display:none;margin-top:15px;background:#000;border-radius:10px}
-button{width:100%;padding:15px;margin-top:18px;border:none;border-radius:10px;background:linear-gradient(100deg,#6e22c9,#b34eff);color:white;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
-button:hover{filter:brightness(1.2)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#292035;border:1px solid #68428c}
-.notice{font-size:12px;line-height:1.5;color:#999;margin-top:13px}
-.result{display:none;background:#171020;border:1px solid #9554d9;border-radius:14px;padding:20px;margin-top:20px}
-.result h2{color:#c18aff;margin-bottom:15px}
-.result p{margin:12px 0;overflow-wrap:anywhere;line-height:1.5}
-.history-item{background:#0e0a16;border:1px solid #38264d;padding:13px;border-radius:9px;margin-top:10px;font-size:13px;line-height:1.6}
-.empty{color:#888;font-size:13px}
-.status{display:none;padding:13px;border-radius:9px;margin-top:15px;font-size:13px;line-height:1.5}
-.status.info{display:block;background:#211832;border:1px solid #68428c;color:#e2caff}
-.status.error{display:block;background:#32171d;border:1px solid #9b394b;color:#ffc6cf}
-.status.success{display:block;background:#14271d;border:1px solid #367c4d;color:#c5f5d2}
-footer{text-align:center;color:#777;padding:25px;font-size:12px;border-top:1px solid #241632}
-@media(min-width:700px){.container{padding-top:40px}.card{padding:25px}}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  background:#08090b;
+  color:white;
+  font-family:Arial, sans-serif;
+}
+
+.background{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.35),transparent 55%,rgba(0,0,0,.65)),
+    linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%),
+    url("cenario.jpg") center center / cover no-repeat;
+  transform:scale(1.02);
+  animation:entrada 2s ease forwards;
+}
+
+@keyframes entrada{
+  from{transform:scale(1.08);filter:brightness(.5)}
+  to{transform:scale(1);filter:brightness(1)}
+}
+
+.vignette{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse,transparent 35%,rgba(0,0,0,.55) 100%);
+}
+
+.fog{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.12),rgba(0,0,0,.45));
+}
+
+.menu{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+}
+
+.logo{
+  position:absolute;
+  top:8%;
+  left:6%;
+  font-size:clamp(35px,5vw,72px);
+  font-weight:1000;
+  letter-spacing:3px;
+  line-height:.95;
+  text-shadow:0 4px 20px #000;
+}
+
+.logo span{
+  display:block;
+  color:#c90016;
+  font-size:1.05em;
+}
+
+.brand{
+  margin-top:15px;
+  font-size:13px;
+  letter-spacing:8px;
+  color:#ddd;
+}
+
+.slogan{
+  position:absolute;
+  top:7%;
+  right:5%;
+  font-weight:bold;
+  font-style:italic;
+  letter-spacing:3px;
+  font-size:clamp(11px,1.5vw,18px);
+  text-shadow:0 2px 10px black;
+}
+
+.slogan span{color:#e00020}
+
+.buttons{
+  position:absolute;
+  right:5%;
+  top:42%;
+  transform:translateY(-10%);
+  width:min(310px,30%);
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.menu-btn{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  width:100%;
+  padding:13px 12px;
+  border:0;
+  border-left:3px solid transparent;
+  background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.22));
+  color:#eee;
+  text-align:left;
+  font-size:clamp(12px,1.3vw,16px);
+  font-weight:900;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.menu-btn .symbol{
+  width:28px;
+  text-align:center;
+  font-size:23px;
+}
+
+.menu-btn:hover{
+  color:white;
+  border-left-color:#e00020;
+  background:linear-gradient(90deg,rgba(130,0,12,.85),rgba(0,0,0,.3));
+  transform:translateX(-8px);
+  text-shadow:0 0 12px red;
+}
+
+.footer{
+  position:absolute;
+  bottom:4%;
+  right:5%;
+  font-size:12px;
+  letter-spacing:3px;
+  color:#ddd;
+  text-shadow:0 2px 8px black;
+}
+
+.footer span{color:#e00020}
+
+.ab-logo{
+  position:absolute;
+  bottom:4%;
+  left:5%;
+  font-weight:1000;
+  font-size:28px;
+  color:#d00018;
+  text-shadow:0 3px 10px black;
+}
+
+.ab-logo small{
+  display:block;
+  color:white;
+  font-size:12px;
+  letter-spacing:4px;
+}
+
+/* TELAS INTERNAS */
+
+.screen{
+  position:fixed;
+  z-index:10;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.92);
+  backdrop-filter:blur(9px);
+}
+
+.panel{
+  width:min(440px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:30px;
+  border-left:3px solid #c90018;
+  background:rgba(12,13,15,.95);
+  box-shadow:0 0 50px #000;
+}
+
+.panel h2{
+  font-size:25px;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.panel h2 span{color:#e00020}
+
+.panel p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+.option{
+  margin:20px 0;
+}
+
+.option label{
+  display:block;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:10px;
+  color:#ddd;
+}
+
+.option input[type="range"]{
+  width:100%;
+  accent-color:#d00018;
+}
+
+.option select{
+  width:100%;
+  padding:12px;
+  color:white;
+  background:#18191c;
+  border:1px solid #444;
+}
+
+.value{
+  float:right;
+  color:#e00020;
+}
+
+.action{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:1px solid #8d0010;
+  background:#a00015;
+  color:white;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+.action:hover{background:#d00020}
+
+.back{
+  background:transparent;
+  border:1px solid #555;
+}
+
+.notice{
+  padding:15px;
+  margin:15px 0;
+  background:#171719;
+  border-left:3px solid #c90018;
+  color:#ddd;
+  font-size:13px;
+  line-height:1.6;
+}
+
+@media(max-width:700px){
+  .background{
+    background-position:38% center;
+  }
+
+  .logo{
+    top:7%;
+    left:6%;
+    font-size:clamp(31px,9vw,48px);
+  }
+
+  .brand{
+    font-size:9px;
+    letter-spacing:4px;
+  }
+
+  .slogan{
+    top:27%;
+    right:6%;
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .buttons{
+    top:auto;
+    bottom:18%;
+    right:6%;
+    width:65%;
+    max-width:270px;
+    gap:8px;
+  }
+
+  .menu-btn{
+    padding:11px 8px;
+    font-size:12px;
+    letter-spacing:1px;
+    gap:10px;
+  }
+
+  .menu-btn .symbol{font-size:20px}
+
+  .footer{
+    bottom:4%;
+    right:5%;
+    font-size:9px;
+    letter-spacing:1px;
+  }
+
+  .ab-logo{
+    bottom:4%;
+    left:5%;
+    font-size:22px;
+  }
+}
 </style>
 </head>
 
 <body>
-<header>
-  <div class="logo">AB CREATOR AI</div>
-  <div class="subtitle">SEU TREINADOR DE EDIÇÃO</div>
-</header>
 
-<main class="container">
-  <section class="welcome">
-    <h1>Olá, criador! 👾</h1>
-    <p>Envie sua edit, escolha o estilo e receba uma avaliação com nota e dicas para melhorar.</p>
-  </section>
+<div class="background"></div>
+<div class="vignette"></div>
+<div class="fog"></div>
 
-  <section class="card">
-    <h2>🎬 Envie sua edição</h2>
+<main class="menu" id="mainMenu">
 
-    <label class="field-label" for="studentName">Seu nome</label>
-    <input id="studentName" type="text" maxlength="100" placeholder="Digite seu nome">
+  <div class="logo">
+    ÚLTIMO
+    <span>SOBREVIVENTE</span>
+    <div class="brand">AB GAMES ORIGINAL</div>
+  </div>
 
-    <label class="field-label" for="studentEmail">Seu e-mail</label>
-    <input id="studentEmail" type="email" maxlength="200" placeholder="voce@email.com">
+  <div class="slogan">
+    DESAFIE SEUS <span>LIMITES.</span>
+  </div>
 
-    <label class="upload" for="videoFile">
-      <span class="emoji">📁</span>
-      Clique aqui para selecionar seu vídeo
-      <p class="notice">MP4, WebM ou MOV — máximo 100 MB</p>
-    </label>
+  <div class="buttons">
 
-    <input type="file" id="videoFile"
-      accept="video/mp4,video/webm,video/quicktime" hidden>
-
-    <video id="preview" controls playsinline></video>
-
-    <button type="button" class="secondary" id="fullscreen" style="display:none">
-      ⛶ ASSISTIR EM TELA CHEIA
+    <button class="menu-btn" onclick="openOffline()">
+      <span class="symbol">▶</span>
+      JOGAR OFFLINE
     </button>
 
-    <label class="field-label" for="style">Estilo da edição</label>
-    <select id="style">
-      <option value="">Escolha uma opção</option>
-      <option>Truck Edit</option>
-      <option>Car Edit</option>
-      <option>Gaming Edit</option>
-      <option>Anime Edit</option>
-      <option>Transições</option>
-      <option>Outro</option>
-    </select>
-
-    <label class="field-label" for="description">Conte sobre sua edit</label>
-    <textarea id="description" rows="4" maxlength="1000"
-      placeholder="Quais efeitos você usou? Como escolheu a música?"></textarea>
-
-    <button id="send" disabled>
-      🚀 MANDAR EDIT PARA AVALIAÇÃO
+    <button class="menu-btn" onclick="openOnline()">
+      <span class="symbol">◎</span>
+      JOGAR ONLINE
     </button>
 
-    <div id="status" class="status"></div>
+    <button class="menu-btn" onclick="showScreen('settings')">
+      <span class="symbol">⚙</span>
+      CONFIGURAÇÕES
+    </button>
 
-    <p class="notice">
-      Ao enviar, você autoriza o uso do vídeo para a avaliação solicitada.
-      Envie apenas vídeos que você tem permissão para compartilhar.
-    </p>
-  </section>
+    <button class="menu-btn" onclick="showScreen('credits')">
+      <span class="symbol">ⓘ</span>
+      CRÉDITOS
+    </button>
 
-  <section class="result" id="result">
-    <h2>✅ Envio preparado!</h2>
-    <p id="resultMessage"></p>
-  </section>
+    <button class="menu-btn" onclick="exitGame()">
+      <span class="symbol">⏻</span>
+      SAIR
+    </button>
 
-  <section class="card">
-    <h2>📚 Histórico local</h2>
-    <div id="history">
-      <p class="empty">Nenhum envio realizado neste navegador.</p>
-    </div>
-    <button class="secondary" id="clearHistory">LIMPAR HISTÓRICO</button>
-  </section>
+  </div>
+
+  <div class="ab-logo">
+    AB
+    <small>GAMES</small>
+  </div>
+
+  <div class="footer">
+    SOBREVIVA. EXPLORE. <span>CONQUISTE.</span>
+  </div>
+
 </main>
 
-<footer>
-  <strong>AB GAMES</strong><br>
-  AB CREATOR AI<br>
-  Criatividade em cada detalhe 👾
-</footer>
+<!-- CONFIGURAÇÕES -->
+
+<section class="screen" id="settings">
+  <div class="panel">
+    <h2>CONFIGURA<span>ÇÕES</span></h2>
+    <p>Personalize sua experiência.</p>
+
+    <div class="option">
+      <label>
+        VOLUME
+        <span class="value" id="volumeValue">70%</span>
+      </label>
+      <input type="range" min="0" max="100" value="70"
+        oninput="volumeValue.textContent=this.value+'%'">
+    </div>
+
+    <div class="option">
+      <label>QUALIDADE GRÁFICA</label>
+      <select id="quality">
+        <option value="low">BAIXA</option>
+        <option value="medium" selected>MÉDIA</option>
+        <option value="high">ALTA</option>
+      </select>
+    </div>
+
+    <div class="option">
+      <label>
+        SENSIBILIDADE
+        <span class="value" id="sensitivityValue">50%</span>
+      </label>
+      <input type="range" min="1" max="100" value="50"
+        oninput="sensitivityValue.textContent=this.value+'%'">
+    </div>
+
+    <div class="option">
+      <label>IDIOMA</label>
+      <select>
+        <option>PORTUGUÊS</option>
+        <option>ENGLISH</option>
+      </select>
+    </div>
+
+    <button class="action" onclick="toggleFullscreen()">
+      TELA CHEIA
+    </button>
+
+    <button class="action back" onclick="showScreen('menu')">
+      VOLTAR
+    </button>
+  </div>
+</section>
+
+<!-- CRÉDITOS -->
+
+<section class="screen" id="credits">
+  <div class="panel">
+    <h2>CRÉDI<span>TOS</span></h2>
+    <p>Uma produção independente.</p>
+
+    <div class="notice">
+      <strong>ÚLTIMO SOBREVIVENTE</strong><br>
+      Desenvolvido por AB GAMES.<br><br>
+      Criação e desenvolvimento: AB GAMES<br>
+      Projeto: ÚLTIMO SOBREVIVENTE<br>
+      Ano: 2026
+    </div>
+
+    <button class="action back" onclick="showScreen('menu')">
+      VOLTAR
+    </button>
+  </div>
+</section>
+
+<!-- OFFLINE -->
+
+<section class="screen" id="offline">
+  <div class="panel">
+    <h2>MODO <span>OFFLINE</span></h2>
+    <p>A sobrevivência começa agora.</p>
+
+    <div class="notice">
+      O modo história está sendo preparado.
+      Seu progresso e suas missões serão desenvolvidos
+      na próxima etapa do jogo.
+    </div>
+
+    <button class="action" onclick="startStory()">
+      CONTINUAR
+    </button>
+
+    <button class="action back" onclick="showScreen('menu')">
+      VOLTAR
+    </button>
+  </div>
+</section>
+
+<!-- ONLINE -->
+
+<section class="screen" id="online">
+  <div class="panel">
+    <h2>MODO <span>ONLINE</span></h2>
+    <p>Sobreviva com outros jogadores.</p>
+
+    <div class="notice">
+      O multiplayer está em desenvolvimento.
+      Será necessário conectar o jogo a um servidor
+      para jogar com outras pessoas.
+    </div>
+
+    <button class="action back" onclick="showScreen('menu')">
+      VOLTAR
+    </button>
+  </div>
+</section>
+
+<!-- PREPARAÇÃO -->
+
+<section class="screen" id="loading">
+  <div class="panel">
+    <h2>PREPARANDO <span>JOGO</span></h2>
+    <p id="loadingText">Carregando...</p>
+    <div class="notice">
+      PRIMEIRA MISSÃO: SOBREVIVER.
+    </div>
+    <button class="action back" onclick="showScreen('menu')">
+      VOLTAR AO MENU
+    </button>
+  </div>
+</section>
 
 <script>
-// O endereço do servidor será colocado aqui quando ele estiver pronto.
-const API_URL = "";
+const screens = document.querySelectorAll(".screen");
+const mainMenu = document.getElementById("mainMenu");
 
-const videoInput = document.getElementById("videoFile");
-const preview = document.getElementById("preview");
-const sendButton = document.getElementById("send");
-const fullscreenButton = document.getElementById("fullscreen");
-const statusBox = document.getElementById("status");
-const result = document.getElementById("result");
-const historyArea = document.getElementById("history");
-
-let selectedFile = null;
-let videoURL = null;
-
-function showStatus(message, type = "info") {
-  statusBox.textContent = message;
-  statusBox.className = "status " + type;
-}
-
-function loadHistory() {
-  let history = [];
-
-  try {
-    history = JSON.parse(
-      localStorage.getItem("abCreatorHistory") || "[]"
-    );
-  } catch {
-    history = [];
-  }
-
-  historyArea.innerHTML = "";
-
-  if (!history.length) {
-    historyArea.innerHTML =
-      '<p class="empty">Nenhum envio realizado neste navegador.</p>';
-    return;
-  }
-
-  history.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "history-item";
-
-    const name = document.createElement("strong");
-    name.textContent = item.name;
-
-    const details = document.createElement("p");
-    details.textContent = item.style + " • " + item.date;
-
-    div.appendChild(name);
-    div.appendChild(details);
-    historyArea.appendChild(div);
+function showScreen(name){
+  screens.forEach(screen => {
+    screen.style.display = "none";
   });
+
+  if(name === "menu"){
+    mainMenu.style.display = "block";
+  }else{
+    mainMenu.style.display = "none";
+    document.getElementById(name).style.display = "flex";
+  }
 }
 
-videoInput.addEventListener("change", function() {
-  const file = this.files[0];
+function openOffline(){
+  showScreen("offline");
+}
 
-  if (!file) return;
+function openOnline(){
+  showScreen("online");
+}
 
-  if (!file.type.startsWith("video/")) {
-    showStatus("Selecione um arquivo de vídeo válido.", "error");
-    this.value = "";
-    return;
+function startStory(){
+  showScreen("loading");
+  document.getElementById("loadingText").textContent =
+    "A primeira missão ainda está sendo desenvolvida.";
+}
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.();
+  }else{
+    document.exitFullscreen?.();
   }
+}
 
-  if (file.size > 100 * 1024 * 1024) {
-    showStatus("O vídeo precisa ter no máximo 100 MB.", "error");
-    this.value = "";
-    return;
+function exitGame(){
+  if(confirm("Deseja sair do jogo?")){
+    document.getElementById("loadingText").textContent =
+      "Você pode fechar esta página para sair.";
+    showScreen("loading");
   }
-
-  if (videoURL) URL.revokeObjectURL(videoURL);
-
-  selectedFile = file;
-  videoURL = URL.createObjectURL(file);
-
-  preview.src = videoURL;
-  preview.style.display = "block";
-  fullscreenButton.style.display = "block";
-  sendButton.disabled = false;
-
-  showStatus("Vídeo selecionado! Confira a prévia antes de enviar.", "success");
-});
-
-fullscreenButton.addEventListener("click", async function() {
-  try {
-    if (preview.requestFullscreen) {
-      await preview.requestFullscreen();
-    } else if (preview.webkitEnterFullscreen) {
-      preview.webkitEnterFullscreen();
-    } else {
-      showStatus("A tela cheia não está disponível neste navegador.", "error");
-    }
-  } catch {
-    showStatus("Não foi possível abrir a tela cheia.", "error");
-  }
-});
-
-sendButton.addEventListener("click", async function() {
-  const name = document.getElementById("studentName").value.trim();
-  const email = document.getElementById("studentEmail").value.trim();
-  const style = document.getElementById("style").value;
-  const description = document.getElementById("description").value.trim();
-
-  if (!name || !email || !style || !selectedFile) {
-    showStatus("Preencha seu nome, e-mail, estilo e selecione um vídeo.", "error");
-    return;
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showStatus("Digite um endereço de e-mail válido.", "error");
-    return;
-  }
-
-  // Sem servidor configurado, não fingimos que o vídeo foi enviado.
-  if (!API_URL) {
-    showStatus(
-      "O formulário está pronto, mas o recebimento ainda não foi conectado. Estamos preparando o servidor do AB CREATOR AI. Seu vídeo não foi enviado.",
-      "info"
-    );
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append("name", name);
-  formData.append("email", email);
-  formData.append("style", style);
-  formData.append("description", description);
-  formData.append("video", selectedFile);
-
-  sendButton.disabled = true;
-  sendButton.textContent = "ENVIANDO...";
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      body: formData
-    });
-
-    if (!response.ok) {
-      throw new Error("O servidor não aceitou o envio.");
-    }
-
-    const data = await response.json();
-
-    showStatus(
-      data.message || "Sua edição foi enviada para avaliação!",
-      "success"
-    );
-
-    result.style.display = "block";
-    document.getElementById("resultMessage").textContent =
-      "Seu envio foi recebido. Aguarde a avaliação pelo e-mail informado.";
-
-    const history = JSON.parse(
-      localStorage.getItem("abCreatorHistory") || "[]"
-    );
-
-    history.unshift({
-      name: selectedFile.name,
-      style,
-      date: new Date().toLocaleDateString("pt-BR")
-    });
-
-    localStorage.setItem(
-      "abCreatorHistory",
-      JSON.stringify(history.slice(0, 10))
-    );
-
-    loadHistory();
-
-  } catch (error) {
-    showStatus(
-      "Não foi possível enviar agora. Verifique sua conexão e tente novamente.",
-      "error"
-    );
-  } finally {
-    sendButton.disabled = false;
-    sendButton.textContent = "🚀 MANDAR EDIT PARA AVALIAÇÃO";
-  }
-});
-
-document.getElementById("clearHistory").addEventListener("click", function() {
-  if (!confirm("Deseja limpar o histórico deste navegador?")) return;
-
-  localStorage.removeItem("abCreatorHistory");
-  loadHistory();
-});
-
-loadHistory();
+}
 </script>
+
 </body>
 </html>
